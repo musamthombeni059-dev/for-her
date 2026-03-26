@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sphe 💕 Always Yours | From Musa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2d1a2a 0%, #4a2a3a 50%, #2d1a2a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Music Player Button */
+        .music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(197, 92, 122, 0.95);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            font-size: 28px;
+            border: 2px solid #ffdddd;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            background: #c45c7a;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: rgba(255, 120, 160, 0.6);
+            pointer-events: none;
+            animation: floatUp 8s ease-in forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Card */
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 250, 245, 0.98);
+            border-radius: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 10px rgba(255, 200, 200, 0.3), 0 0 0 20px rgba(197, 92, 122, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Header */
+        .header-decoration {
+            height: 10px;
+            background: linear-gradient(90deg, #c45c7a, #ffb347, #ff6b8b, #c45c7a);
+        }
+
+        /* Main Content */
+        .content {
+            padding: 35px 30px 25px;
+        }
+
+        /* Names Banner */
+        .names {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .names span {
+            background: linear-gradient(135deg, #ffe0e0, #fff0e6);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #c45c7a;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Title */
+        .title {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .title h1 {
+            font-size: 42px;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #c45c7a, #ff9f6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .title .sub {
+            color: #b17a6b;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        /* Letter Container */
+        .letter-container {
+            background: #fffaf7;
+            border-radius: 35px;
+            padding: 30px 28px;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid #ffded6;
+        }
+
+        .letter {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4a3535;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+
+        .letter .greeting {
+            font-size: 20px;
+            font-weight: 600;
+            color: #c45c7a;
+            margin-bottom: 20px;
+        }
+
+        .letter p {
+            margin: 18px 0;
+        }
+
+        .letter .signature {
+            margin-top: 30px;
+            font-size: 20px;
+            font-style: italic;
+            color: #c45c7a;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Poem Container */
+        .poem-container {
+            background: linear-gradient(135deg, #fff5f0, #fffaf5);
+            border-radius: 35px;
+            padding: 25px 25px;
+            margin: 20px 0;
+            border-left: 5px solid #ffb347;
+            border-right: 5px solid #ffb347;
+        }
+
+        .poem {
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.9;
+            color: #5a3a3a;
+            font-family: 'Georgia', serif;
+        }
+
+        .poem .line {
+            margin: 10px 0;
+        }
+
+        .poem .poem-signature {
+            margin-top: 25px;
+            font-style: italic;
+            font-size: 18px;
+            color: #c45c7a;
+        }
+
+        /* Decorative Flowers */
+        .flowers {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 20px 0;
+            font-size: 32px;
+            flex-wrap: wrap;
+        }
+
+        /* Celebration Message */
+        .celebration {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffe6e6, #fff0ea);
+            border-radius: 40px;
+        }
+
+        .celebration p {
+            font-size: 16px;
+            color: #b14a6b;
+            line-height: 1.6;
+        }
+
+        .celebration .big-heart {
+            font-size: 32px;
+            margin: 10px 0;
+            animation: pulse 1.3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #c45c7a, #a54a68);
+            margin-top: 15px;
+        }
+
+        .footer p {
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* Music Note */
+        .music-note {
+            text-align: center;
+            font-size: 18px;
+            color: #ffb347;
+            margin: 15px 0 5px;
+        }
+
+        /* Music Wave */
+        .music-wave {
+            position: fixed;
+            bottom: 95px;
+            right: 35px;
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            z-index: 99;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .music-wave.active {
+            opacity: 1;
+        }
+
+        .music-wave span {
+            width: 4px;
+            background: #c45c7a;
+            border-radius: 2px;
+            animation: wave 0.8s infinite ease-in-out;
+        }
+
+        .music-wave span:nth-child(1) { animation-delay: 0s; height: 10px; }
+        .music-wave span:nth-child(2) { animation-delay: 0.1s; height: 20px; }
+        .music-wave span:nth-child(3) { animation-delay: 0.2s; height: 15px; }
+        .music-wave span:nth-child(4) { animation-delay: 0.3s; height: 25px; }
+        .music-wave span:nth-child(5) { animation-delay: 0.4s; height: 12px; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.5); }
+        }
+
+        @media (max-width: 550px) {
+            .content {
+                padding: 25px 20px;
+            }
+            .title h1 {
+                font-size: 32px;
+            }
+            .letter {
+                font-size: 15px;
+            }
+            .poem {
+                font-size: 16px;
+            }
+            .flowers {
+                font-size: 26px;
+                gap: 12px;
+            }
+            .music-control {
+                bottom: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-control" id="musicBtn">
+        🎵
+    </div>
+    <div class="music-wave" id="musicWave">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0463a1c0f.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <div class="header-decoration"></div>
+        
+        <div class="content">
+            <div class="names">
+                <span>🌹 MUSA 🤍 SPHE 🌹</span>
+            </div>
+
+            <div class="title">
+                <h1>💕 Our Second Chapter 💕</h1>
+                <div class="sub">✨ We found our way back ✨</div>
+            </div>
+
+            <div class="letter-container">
+                <div class="letter">
+                    <div class="greeting">My Dearest Sphe,</div>
+                    <p>Some love stories take a detour before finding their way home. Ours did. But we found our way back — to each other, to the laughter, to the quiet moments that mean everything.</p>
+                    <p>I'm so grateful for you. For your heart. For giving us another chance.</p>
+                    <p>What we have is rare. It's not about being perfect — it's about choosing each other, again and again. And I choose you. Always.</p>
+                    <p>Let's not look back at the bumps in the road. Let's look forward to everything we're going to build together — stronger, softer, more beautiful than before.</p>
+                    <p>I love you, Sphe. Today, tomorrow, and always.</p>
+                    <div class="signature">💕 Yours, Musa 💕</div>
+                </div>
+            </div>
+
+            <div class="poem-container">
+                <div class="poem">
+                    <div class="line">🌹 We took a breath, we found our way,</div>
+                    <div class="line">The sun came back after the rain.</div>
+                    <div class="line">No looking back at what went wrong,</div>
+                    <div class="line">Just moving forward, growing strong.</div>
+                    <div class="line"><br></div>
+                    <div class="line">🤍 I choose you still, I choose you now,</div>
+                    <div class="line">Forever yours — this is our vow.</div>
+                    <div class="line">No more silence, no more pride,</div>
+                    <div class="line">Just us together, side by side.</div>
+                    <div class="poem-signature">— Musa 🤍</div>
+                </div>
+            </div>
+
+            <div class="flowers">
+                <span>🌹</span> <span>🌷</span> <span>🌸</span> <span>🌺</span> <span>💐</span> <span>🌻</span> <span>🌼</span> <span>✨</span>
+            </div>
+
+            <div class="celebration">
+                <div class="big-heart">💕 💖 💕</div>
+                <p><strong>We made it back to each other.</strong></p>
+                <p>And this time, I'm holding on with everything I've got.</p>
+                <p>Here's to us — stronger, softer, forever.</p>
+                <div class="big-heart">🌹 ✨ 🌹</div>
+            </div>
+
+            <div class="music-note">
+                🎵 ♫ For us — always and forever ♪ 🎶
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💕 Found My Way Back to You | Forever Grateful 💕</p>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💗', '💕', '💓', '🌹', '✨', '💘', '🤍'][Math.floor(Math.random() * 9)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 450);
+
+        // Music Player
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicWave = document.getElementById('musicWave');
+        let isPlaying = false;
+
+        music.volume = 0.35;
+
+        function attemptAutoPlay() {
+            music.play().then(() => {
+                isPlaying = true;
+                musicBtn.innerHTML = '🎵';
+                musicWave.classList.add('active');
+            }).catch(() => {
+                isPlaying = false;
+                musicBtn.innerHTML = '🔇';
+                musicWave.classList.remove('active');
+            });
+        }
+
+        attemptAutoPlay();
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.innerHTML = '🔇';
+                musicWave.classList.remove('active');
+                isPlaying = false;
+            } else {
+                music.play();
+                musicBtn.innerHTML = '🎵';
+                musicWave.classList.add('active');
+                isPlaying = true;
+            }
+        });
+    </script>
+</body>
+</html>
